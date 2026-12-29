@@ -4,6 +4,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 
 import type { Picture, SaleLine } from '@/core/till.api';
 import { Logo } from '@/shared/logo';
+import { MadeBy } from '@/shared/made-by';
 import { Preferences } from '@/shared/preferences';
 import { ProductPicture } from '@/shared/product-picture';
 import { type Printed, Receipt } from '@/shared/receipt';
@@ -22,7 +23,7 @@ const EVERY_MS = 1600;
 
 @Component({
   selector: 'app-landing',
-  imports: [AppButton, Logo, Preferences, ProductPicture, Receipt, RouterLink, TranslocoDirective],
+  imports: [AppButton, Logo, MadeBy, Preferences, ProductPicture, Receipt, RouterLink, TranslocoDirective],
   templateUrl: './landing.html',
   host: { class: 'flex min-h-dvh flex-col overflow-x-clip' },
 })

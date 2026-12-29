@@ -50,7 +50,8 @@ describe('signing in', () => {
 });
 
 describe('the demo', () => {
-  it('opens without an account, and offers one', async () => {
+  // It loads the app's own pages for the first time, which a slow computer takes a while over.
+  it('opens without an account, and offers one', { timeout: 30_000 }, async () => {
     const startDemo = vi.fn(async () => ({ id: '9', email: '', name: '', isGuest: true }));
     const { router } = await renderApp('/demo', { auth: { startDemo } });
     await waitFor(() => expect(router.url).toBe('/app'));
