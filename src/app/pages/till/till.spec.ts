@@ -54,7 +54,7 @@ describe('the till', () => {
     await person.click(orange);
     const { violations } = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([]);
-    await person.click(screen.getByRole('button', { name: /^Pay (?!for)/ }));
+    await person.click(screen.getByRole('button', { name: /^Pay(?! for)/ }));
     const pay = within(await screen.findByRole('dialog', { name: 'To pay' }));
     expect(pay.getByRole<HTMLButtonElement>('button', { name: 'Take the cash' }).disabled).toBe(true);
     await person.keyboard('1000');
@@ -70,12 +70,12 @@ describe('the till', () => {
     api.sell.mockRejectedValue(new SoldOutError());
     const { person } = await open('/app', api);
     await person.click(await screen.findByRole('button', { name: /^Orange/ }));
-    await person.click(screen.getByRole('button', { name: /^Pay (?!for)/ }));
+    await person.click(screen.getByRole('button', { name: /^Pay(?! for)/ }));
     await person.click(
       within(await screen.findByRole('dialog', { name: 'To pay' })).getByRole('button', { name: 'Card' }),
     );
     expect(await screen.findByText('Something in this order just sold out.')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /^Pay (?!for)/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Pay(?! for)/ })).toBeTruthy();
   });
 });
 
