@@ -2,7 +2,7 @@
 
 A cash register for a small shop: tap what they want, take the money, and know what the day brought.
 
-**Live:** https://LIVE
+**Live:** https://till-ebon.vercel.app
 
 ## What it does
 
