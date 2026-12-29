@@ -1,0 +1,35 @@
+<ng-container *transloco="let t">
+  <app-auth-heading [title]="t('auth.login.title')" [text]="t('auth.login.text')" />
+  <form [formRoot]="form" class="flex flex-col gap-4">
+    <app-form-error [kind]="problem()" class="empty:hidden" />
+    <app-field [label]="t('auth.email')" [control]="form.email">
+      <input appInput type="email" autocomplete="email" dir="ltr" [formField]="form.email" />
+    </app-field>
+    <app-field [label]="t('auth.password')" [control]="form.password">
+      <input appInput type="password" autocomplete="current-password" dir="ltr" [formField]="form.password" />
+    </app-field>
+    <a
+      routerLink="/auth/forgot-password"
+      class="self-end rounded-sm text-sm text-fg-muted underline underline-offset-4 focus-ring hover:text-fg"
+    >
+      {{ t('auth.login.forgot') }}
+    </a>
+    <button appButton type="submit" size="lg" [isBusy]="form().submitting()">
+      @if (form().submitting()) {
+        <app-spinner />
+      }
+      {{ t('auth.login.submit') }}
+    </button>
+  </form>
+  <p class="mt-6 text-center text-sm text-fg-muted">
+    {{ t('auth.login.new') }}
+    <a
+      routerLink="/auth/sign-up"
+      queryParamsHandling="preserve"
+      class="rounded-sm text-sm font-medium text-fg underline underline-offset-4 focus-ring"
+    >
+      {{ t('auth.signUp.title') }}
+    </a>
+  </p>
+  <a appButton variant="ghost" routerLink="/demo" class="mt-2 self-center">{{ t('demo.open') }}</a>
+</ng-container>

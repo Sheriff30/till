@@ -1,0 +1,119 @@
+@import '@fontsource-variable/nunito-sans';
+@import '@fontsource-variable/baloo-bhaijaan-2';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+@import '@fontsource/lilita-one/400.css';
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@angular/cdk/overlay-prebuilt.css';
+
+@import './palette.css';
+@import './tokens.css';
+@import './accent.css';
+@import './theme.css';
+@import './utilities.css';
+@import './motion.css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-brand-sans: 'Nunito Sans Variable';
+  --font-brand-arabic: 'Baloo Bhaijaan 2 Variable';
+  --font-brand-mono: 'Courier Prime';
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-fg;
+  }
+
+  [dir='rtl'] body {
+    line-height: 1.7;
+  }
+}
+
+@theme inline {
+  --font-display: 'Lilita One', var(--font-brand-arabic), system-ui, sans-serif;
+}
+
+@theme inline {
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  /* The landing page's own sizes. */
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 4rem;
+  --text-6xl--line-height: 1.02;
+  --text-7xl: 5rem;
+  --text-7xl--line-height: 0.98;
+}
+
+/* The display face has one weight; the Arabic one has more, and headings need them. */
+[dir='rtl'] .font-display {
+  font-weight: 700;
+  font-synthesis: none;
+}
+
+/* Paper with a torn edge, top and bottom. */
+@utility receipt {
+  --tooth: 9px;
+
+  background-color: white;
+  color: oklch(0.25 0.03 120);
+  mask:
+    conic-gradient(from 135deg at top, transparent 0, black 1deg 89deg, transparent 90deg) top / calc(var(--tooth) * 2)
+      var(--tooth) repeat-x,
+    linear-gradient(black, black) center / 100% calc(100% - var(--tooth) * 2 + 1px) no-repeat,
+    conic-gradient(from -45deg at bottom, transparent 0, black 1deg 89deg, transparent 90deg) bottom /
+      calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+
+  .receipt {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 80mm;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-out {
+    animation: receipt-out 700ms steps(9);
+  }
+
+  .receipt-line {
+    animation: receipt-line 260ms steps(4);
+  }
+}
+
+@keyframes receipt-out {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-1rem);
+  }
+  to {
+    clip-path: inset(0 0 -2rem 0);
+  }
+}
+
+@keyframes receipt-line {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    max-height: 2rem;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.angular
+coverage
+.eslintcache
+.DS_Store
+*.log
+.idea
+.vscode/*
+!.vscode/extensions.json

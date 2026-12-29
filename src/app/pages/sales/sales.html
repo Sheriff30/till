@@ -1,0 +1,126 @@
+<div *transloco="let t" class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <h1 class="me-auto font-display text-4xl text-fg">{{ isToday() ? t('sales.today') : formats.date(date()) }}</h1>
+    <div class="flex gap-1">
+      <button
+        appButton
+        type="button"
+        variant="outline"
+        size="icon"
+        [attr.aria-label]="t('sales.before')"
+        (click)="turn(-1)"
+      >
+        <svg lucideChevronLeft aria-hidden="true" class="rtl:-scale-x-100"></svg>
+      </button>
+      <button
+        appButton
+        type="button"
+        variant="outline"
+        size="icon"
+        [attr.aria-label]="t('sales.after')"
+        [disabled]="isToday()"
+        (click)="turn(1)"
+      >
+        <svg lucideChevronRight aria-hidden="true" class="rtl:-scale-x-100"></svg>
+      </button>
+    </div>
+    <button appButton type="button" [isBusy]="change.isBusy()" (click)="handleClose()">
+      <svg lucideLockKeyhole aria-hidden="true"></svg>
+      {{ t('close.open') }}
+    </button>
+  </div>
+  @if (sales.error()) {
+    <app-load-failed (again)="sales.reload()" />
+  } @else if (!sales.hasValue()) {
+    <app-skeleton class="h-96 rounded-lg" />
+  } @else if (!found().length) {
+    <app-empty class="rounded-lg bg-surface" [title]="t('sales.none')"><svg lucideReceiptText></svg></app-empty>
+  } @else {
+    <div class="grid gap-5 lg:grid-cols-[1.1fr_1.4fr_1fr]">
+      <section class="flex flex-col gap-4 rounded-lg bg-fg p-6 text-fg-inverse">
+        <p class="font-display text-5xl sm:text-6xl">{{ formats.money(report().total) }}</p>
+        <dl class="mt-auto flex flex-col gap-2">
+          <div class="flex justify-between border-t border-current/25 pt-2">
+            <dt>{{ t('sales.count') }}</dt>
+            <dd class="font-bold">{{ formats.number(report().count) }}</dd>
+          </div>
+          <div class="flex justify-between border-t border-current/25 pt-2">
+            <dt>{{ t('sales.average') }}</dt>
+            <dd class="font-bold">{{ formats.money(report().average) }}</dd>
+          </div>
+          <div class="flex justify-between border-t border-current/25 pt-2">
+            <dt>{{ t('sales.cash') }}</dt>
+            <dd class="font-bold">{{ formats.money(report().cash) }}</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="flex min-w-0 flex-col gap-4 rounded-lg bg-surface p-6">
+        <h2 class="font-semibold text-fg">{{ t('sales.hours') }}</h2>
+        <ol dir="ltr" class="flex h-44 grow items-end gap-1.5">
+          @for (hour of report().hours; track hour.hour) {
+            <li class="flex h-full min-w-0 flex-1 flex-col justify-end gap-1 text-center text-xs text-fg-muted">
+              <span class="sr-only">{{ formats.money(hour.total) }}</span>
+              <span
+                aria-hidden="true"
+                class="min-h-0.5 rounded-t-sm bg-chart-2"
+                [style.height.%]="(hour.total / most()) * 100"
+              ></span>
+              <span>{{ hour.hour }}</span>
+            </li>
+          }
+        </ol>
+      </section>
+      <section class="min-w-0 rounded-lg bg-surface p-6">
+        <h2 class="font-semibold text-fg">{{ t('sales.best') }}</h2>
+        <ol class="mt-3 flex flex-col">
+          @for (product of report().best; track product.name) {
+            <li class="flex justify-between gap-3 border-t border-border py-2 text-fg">
+              <bdi class="truncate">{{ product.name }}</bdi>
+              <strong>{{ product.quantity }}</strong>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+    <div class="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+      <ul class="flex min-w-0 flex-col divide-y divide-border rounded-lg bg-surface">
+        @for (sale of found(); track sale.id) {
+          <li>
+            <button
+              type="button"
+              class="focus-ring-inset flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-start hover:bg-hover aria-[current]:bg-hover sm:gap-4 sm:px-5"
+              [attr.aria-current]="sale.id === chosen()?.id || null"
+              (click)="handleChoose(sale)"
+            >
+              <span class="font-mono text-fg-muted">{{ sale.number }}</span>
+              <bdi class="min-w-0 grow truncate text-fg" [class.line-through]="sale.isRefunded"
+                >{{ sale.lines[0]?.name }}{{ sale.lines.length > 1 ? ' +' + (sale.lines.length - 1) : '' }}</bdi
+              >
+              <span class="text-sm text-fg-muted max-sm:hidden">{{ t('pay.' + sale.method) }}</span>
+              <span class="text-sm text-fg-muted">{{ formats.date(sale.soldAt, 'time') }}</span>
+              <strong class="w-16 text-end text-fg">{{ formats.money(sale.total) }}</strong>
+            </button>
+          </li>
+        }
+      </ul>
+      @if (chosen(); as sale) {
+        <aside
+          class="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6"
+          [attr.aria-label]="t('receipt.number', { number: sale.number })"
+        >
+          <app-receipt [sale]="sale" />
+          <div class="flex gap-2">
+            <button appButton type="button" variant="outline" class="grow" (click)="handlePrint()">
+              <svg lucidePrinter aria-hidden="true"></svg>{{ t('receipt.print') }}
+            </button>
+            @if (!sale.isRefunded) {
+              <button appButton type="button" variant="outline" class="grow" (click)="handleRefund(sale)">
+                <svg lucideUndo2 aria-hidden="true"></svg>{{ t('sales.refund') }}
+              </button>
+            }
+          </div>
+        </aside>
+      }
+    </div>
+  }
+</div>

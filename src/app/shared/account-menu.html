@@ -1,0 +1,32 @@
+<ng-container *transloco="let t">
+  <button
+    type="button"
+    class="cursor-pointer rounded-full focus-ring"
+    [attr.aria-label]="t('account.open', { name: name() })"
+    [cdkMenuTriggerFor]="menu"
+  >
+    <app-avatar [name]="name()" />
+  </button>
+  <ng-template #menu>
+    <div appMenu [attr.aria-label]="t('account.open', { name: name() })">
+      <div role="none" class="mb-1 max-w-64 border-b border-border-subtle px-2 pt-1 pb-2">
+        <p class="truncate text-sm font-medium text-fg">
+          <bdi>{{ name() }}</bdi>
+        </p>
+        @if (user()?.email) {
+          <p class="truncate text-xs text-fg-muted">
+            <bdi>{{ user()?.email }}</bdi>
+          </p>
+        }
+      </div>
+      <button appMenuItem type="button" (chosen)="router.navigateByUrl('/app/settings')">
+        <svg lucideSettings aria-hidden="true"></svg>
+        {{ t('nav.settings') }}
+      </button>
+      <button appMenuItem type="button" (chosen)="handleSignOut()">
+        <svg lucideLogOut aria-hidden="true" class="rtl:-scale-x-100"></svg>
+        {{ t(user()?.isGuest ? 'account.leaveDemo' : 'account.signOut') }}
+      </button>
+    </div>
+  </ng-template>
+</ng-container>

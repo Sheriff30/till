@@ -1,0 +1,219 @@
+{
+  "app": {
+    "name": "Till",
+    "skip": "Skip to content",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu",
+    "settings": "Settings",
+    "till": "Till",
+    "sales": "Sales",
+    "products": "Products"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "leaveDemo": "Leave the demo"
+  },
+  "landing": {
+    "title": "Next, please!",
+    "text": "Till is a cash register that keeps up with a queue. Tap, take the money, hand over the change.",
+    "open": "Open the shop",
+    "press": "Go on, order something.",
+    "menu": {
+      "orange": "Orange",
+      "mango": "Mango",
+      "berry": "Strawberry",
+      "kiwi": "Kiwi",
+      "banana": "Banana",
+      "melon": "Watermelon"
+    },
+    "parts": {
+      "fast": {
+        "title": "Two taps and paid",
+        "text": "It works out the change before you do, for whatever note they hand you."
+      },
+      "wait": {
+        "title": "“One second, I forgot…”",
+        "text": "Put an order on hold, serve the next in line, and pick it up again where it was."
+      },
+      "drawer": {
+        "title": "The drawer adds up",
+        "text": "Count it in the evening. You’ll know to the cent whether something is missing."
+      }
+    },
+    "end": "The juice bar is open, and there’s a queue."
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again.",
+    "min": "{min} or more.",
+    "max": "{max} at most.",
+    "keptTooMuch": "That’s more than there is."
+  },
+  "settings": {
+    "text": "How the app looks and reads.",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "demo": {
+    "title": "Demo",
+    "open": "Try the demo, no account needed",
+    "banner": "This is a demo only you can see.",
+    "loading": "Setting up your demo…",
+    "failed": "The demo couldn’t start",
+    "failedText": "Check your connection and try again."
+  },
+  "till": {
+    "all": "Everything",
+    "order": "Order",
+    "hold": "Hold",
+    "held": "Waiting since {time}",
+    "clear": "Start over",
+    "empty": "Tap what they want.",
+    "less": "One {name} less",
+    "more": "One more {name}",
+    "discount": "Discount",
+    "full": "Full",
+    "pay": "Pay",
+    "payFor": "Pay | Pay for {count} | Pay for {count}",
+    "soldOut": "Something in this order just sold out."
+  },
+  "pay": {
+    "title": "To pay",
+    "card": "Card",
+    "cash": "Cash",
+    "change": "Change",
+    "missing": "Still missing",
+    "keys": "What was handed over",
+    "back": "Delete the last digit",
+    "take": "Take the cash",
+    "done": "Paid",
+    "next": "Next, please"
+  },
+  "receipt": {
+    "number": "Receipt {number}",
+    "discount": "{percent}% off",
+    "total": "Total",
+    "thanks": "Thank you, come again!",
+    "print": "Print"
+  },
+  "sales": {
+    "today": "Today",
+    "before": "The day before",
+    "after": "The day after",
+    "none": "Nothing sold on this day",
+    "count": "Sales",
+    "average": "On average",
+    "cash": "In cash",
+    "hours": "Hour by hour",
+    "best": "What sold most",
+    "refund": "Refund",
+    "refunded": "Refunded",
+    "refundAsk": "Refund receipt {number}?",
+    "refundText": "Give back {amount}. It no longer counts for the day."
+  },
+  "close": {
+    "open": "Close the day",
+    "title": "Count the drawer",
+    "text": "There should be {amount} in it.",
+    "counted": "What is there, $",
+    "less": "{amount} less than there should be.",
+    "more": "{amount} more than there should be.",
+    "exact": "To the cent. Well done.",
+    "kept": "Stays for tomorrow, $",
+    "keptHint": "Coins and small notes to start the day with.",
+    "submit": "Close the day",
+    "done": "The day is closed. Good night."
+  },
+  "products": {
+    "text": "What you sell. A new price counts from the next order on.",
+    "add": "New product",
+    "change": "Change the product",
+    "name": "Name",
+    "price": "Price, $",
+    "category": "Category",
+    "picture": "Picture",
+    "out": "Sold out",
+    "outOf": "{name} is sold out",
+    "changeOf": "Change {name}",
+    "removeOf": "Delete {name}",
+    "removeAsk": "Delete {name}?",
+    "removeText": "Old receipts keep it. This can’t be undone.",
+    "emptyTitle": "Nothing to sell yet",
+    "emptyText": "Add your first product, and it shows on the till."
+  },
+  "pictures": {
+    "orange": "Orange",
+    "mango": "Mango",
+    "kiwi": "Kiwi",
+    "berry": "Strawberry",
+    "banana": "Banana",
+    "melon": "Watermelon",
+    "cup": "Cup",
+    "cookie": "Cookie",
+    "bread": "Toast"
+  }
+}

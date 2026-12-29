@@ -1,0 +1,39 @@
+<ng-container *transloco="let t">
+  <app-auth-heading [title]="t('auth.signUp.title')" [text]="t('auth.signUp.text')" />
+  @if (sentTo()) {
+    <app-alert tone="success">{{ t('auth.signUp.confirm', { email: sentTo() }) }}</app-alert>
+  } @else {
+    <form [formRoot]="form" class="flex flex-col gap-4">
+      <app-form-error [kind]="problem()" class="empty:hidden" />
+      <app-field [label]="t('auth.name')" [control]="form.name">
+        <input appInput type="text" autocomplete="name" [formField]="form.name" />
+      </app-field>
+      <app-field [label]="t('auth.email')" [control]="form.email">
+        <input appInput type="email" autocomplete="email" dir="ltr" [formField]="form.email" />
+      </app-field>
+      <app-field
+        [label]="t('auth.password')"
+        [control]="form.password"
+        [hint]="t('errors.minLength', { minLength: minPassword })"
+      >
+        <input appInput type="password" autocomplete="new-password" dir="ltr" [formField]="form.password" />
+      </app-field>
+      <button appButton type="submit" size="lg" [isBusy]="form().submitting()">
+        @if (form().submitting()) {
+          <app-spinner />
+        }
+        {{ t('auth.signUp.submit') }}
+      </button>
+    </form>
+  }
+  <p class="mt-6 text-center text-sm text-fg-muted">
+    {{ t('auth.signUp.have') }}
+    <a
+      routerLink="/auth/login"
+      queryParamsHandling="preserve"
+      class="rounded-sm text-sm font-medium text-fg underline underline-offset-4 focus-ring"
+    >
+      {{ t('auth.login.title') }}
+    </a>
+  </p>
+</ng-container>

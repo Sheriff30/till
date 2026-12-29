@@ -1,0 +1,10 @@
+dist
+pnpm-lock.yaml
+public
+src/styles/palette.css
+src/styles/tokens.css
+src/styles/theme.css
+src/styles/utilities.css
+src/styles/motion.css
+.angular
+src/index.html

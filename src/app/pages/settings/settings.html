@@ -1,0 +1,17 @@
+<div *transloco="let t" class="flex flex-col gap-6">
+  <app-page-header [title]="t('nav.settings')" [text]="t('settings.text')" />
+  <section appCard class="flex max-w-md flex-col gap-5">
+    <app-field [label]="t('settings.theme')">
+      <select #theme appInput [value]="themes.theme()" (change)="handleTheme(theme)">
+        <option value="light">{{ t('settings.light') }}</option>
+        <option value="dark">{{ t('settings.dark') }}</option>
+      </select>
+    </app-field>
+    <app-field [label]="t('settings.language')">
+      <select #language appInput [value]="languages.language()" (change)="handleLanguage(language)">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </app-field>
+  </section>
+</div>
